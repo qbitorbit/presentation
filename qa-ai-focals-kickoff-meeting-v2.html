@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QA AI Focals – Kickoff Meeting</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #ffffff;
+      --muted: #aaaaaa;
+      --accent: #6bbeff;
+
+      /* Dot colors — semantic, not decorative */
+      --dot-blue:   #6bbeff;
+      --dot-teal:   #3ecfb2;
+      --dot-amber:  #f5a623;
+      --dot-coral:  #f47560;
+      --dot-violet: #a78bfa;
+      --dot-green:  #5dd47a;
+
+      --title:    clamp(3rem,   5vw,  4rem);
+      --subtitle: clamp(2rem,   3vw,  2.25rem);
+      --body:     clamp(1.5rem, 2.4vw, 1.875rem);
+      --small:    0.95rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0; width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body { display: grid; place-items: center; }
+
+    .deck { position: relative; width: 100vw; height: 100vh; }
+
+    .slide {
+      position: absolute; inset: 0;
+      display: none;
+      padding: 7vh 8vw;
+    }
+    .slide.active { display: flex; }
+
+    .slide-inner {
+      width: 100%; max-width: 1200px; min-height: 100%;
+      margin: 0 auto;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      gap: 1.75rem;
+    }
+
+    /* ── Layout variants ── */
+    .hero .slide-inner,
+    .center .slide-inner {
+      align-items: center;
+      text-align: center;
+    }
+
+    .content .slide-inner {
+      justify-content: center;
+    }
+
+    /* ── Typography ── */
+    h1 {
+      margin: 0;
+      font-size: clamp(4.5rem, 8vw, 6rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(4.5rem, 8vw, 6rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+
+    .tagline {
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: var(--subtitle);
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      max-width: 860px;
+    }
+
+    .hero .subtitle { color: var(--text); }
+
+    .bottom-label {
+      font-size: 1.15rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-top: 0.5rem;
+    }
+
+    /* ── Dot list ── */
+    .dot-list {
+      list-style: none;
+      padding: 0; margin: 0.5rem 0 0;
+      display: flex; flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .dot-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .dot {
+      flex-shrink: 0;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-top: 0.35em;   /* visual alignment to text cap height */
+    }
+
+    /* ── Closing slide ── */
+    .closing-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .closing-line {
+      font-size: clamp(4rem, 7.5vw, 5.75rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+    }
+
+    .closing-sub {
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-top: 0.5rem;
+    }
+
+    /* ── Progress bar ── */
+    .progress-bar {
+      position: fixed;
+      bottom: 0; left: 0;
+      height: 3px;
+      background: var(--accent);
+      transition: width 0.35s ease;
+      z-index: 20;
+    }
+
+    /* ── UI chrome ── */
+    .slide-number, .fullscreen-toggle {
+      position: fixed;
+      bottom: 22px;
+      z-index: 10;
+      font-size: var(--small);
+      color: var(--muted);
+    }
+    .slide-number { left: 28px; }
+    .fullscreen-toggle {
+      right: 28px; border: 0;
+      background: transparent; color: var(--muted);
+      padding: 0; font: inherit; cursor: pointer;
+    }
+    .fullscreen-toggle:hover,
+    .fullscreen-toggle:focus-visible { color: var(--text); outline: none; }
+
+
+
+    @media (max-width: 900px) {
+      .slide { padding: 6vh 7vw 10vh; }
+      .dot-list li { gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="deck" aria-live="polite">
+
+  <!-- SLIDE 1 — Hero -->
+  <section class="slide active hero">
+    <div class="slide-inner">
+      <h1>QA AI Focals</h1>
+      <div class="subtitle">Kickoff Meeting</div>
+      <div class="bottom-label">Building Smarter QA Workflows Together</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 — Why Are We Here? -->
+  <section class="slide content">
+    <div class="slide-inner">
+      <h2>Why Are We Here?</h2>
+      <div class="subtitle">One goal: help every QA team work smarter with AI.</div>
+      <ul class="dot-list">
+        <li><span class="dot" style="background:var(--dot-blue)"></span>Connect teams</li>
+        <li><span class="dot" style="background:var(--dot-teal)"></span>Share knowledge and solutions</li>
+        <li><span class="dot" style="background:var(--dot-green)"></span>Build better, repeatable workflows</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 — The Focal's Role -->
+  <section class="slide content">
+    <div class="slide-inner">
+      <h2>The Focal's Role</h2>
+      <div class="subtitle">Be the AI bridge for your team.</div>
+      <ul class="dot-list">
+        <li><span class="dot" style="background:var(--dot-blue)"></span>Represent your team's needs</li>
+        <li><span class="dot" style="background:var(--dot-teal)"></span>Map and understand your team's workflows</li>
+        <li><span class="dot" style="background:var(--dot-amber)"></span>Surface pain points and blockers</li>
+        <li><span class="dot" style="background:var(--dot-green)"></span>Bring solutions back to your team</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 — Understanding Your Team -->
+  <section class="slide content">
+    <div class="slide-inner">
+      <h2>Understanding Your Team</h2>
+      <div class="subtitle">Start by listening. What slows your team down?</div>
+      <ul class="dot-list">
+        <li><span class="dot" style="background:var(--dot-blue)"></span>Which workflows matter most?</li>
+        <li><span class="dot" style="background:var(--dot-amber)"></span>Where are the bottlenecks?</li>
+        <li><span class="dot" style="background:var(--dot-coral)"></span>What work is repeated unnecessarily?</li>
+        <li><span class="dot" style="background:var(--dot-violet)"></span>What would your team change first?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 — From Team Problems to Shared Solutions -->
+  <section class="slide content">
+    <div class="slide-inner">
+      <h2>From Team Problems to Shared Solutions</h2>
+      <div class="subtitle">What one team learns, every team benefits from.</div>
+      <ul class="dot-list">
+        <li><span class="dot" style="background:var(--dot-coral)"></span>Identify challenges in your team</li>
+        <li><span class="dot" style="background:var(--dot-amber)"></span>Build reusable AI solutions</li>
+        <li><span class="dot" style="background:var(--dot-teal)"></span>Roll out improved workflows</li>
+        <li><span class="dot" style="background:var(--dot-green)"></span>Iterate and share learnings across teams</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 — Your First Workflow Map -->
+  <section class="slide content">
+    <div class="slide-inner">
+      <h2>Your First Workflow Map</h2>
+      <div class="subtitle">Pick one workflow. That's enough to start.</div>
+      <ul class="dot-list">
+        <li><span class="dot" style="background:var(--dot-coral)"></span>Document current pain points</li>
+        <li><span class="dot" style="background:var(--dot-amber)"></span>Identify where AI could help</li>
+        <li><span class="dot" style="background:var(--dot-teal)"></span>Sketch the improved future workflow</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 — Closing -->
+  <section class="slide center">
+    <div class="slide-inner">
+      <div class="closing-wrap">
+        <div class="closing-line">Think Workflow First.</div>
+        <div class="closing-sub">AI is the tool. The workflow is the goal.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="slide-number" id="slideNumber">1 / 7</div>
+<button class="fullscreen-toggle" id="fullscreenToggle" type="button" aria-label="Toggle fullscreen">Fullscreen</button>
+
+<script>
+  const slides       = Array.from(document.querySelectorAll('.slide'));
+  const slideNumber  = document.getElementById('slideNumber');
+  const progressBar  = document.getElementById('progressBar');
+  const fsToggle     = document.getElementById('fullscreenToggle');
+  let current = 0;
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    slideNumber.textContent = `${current + 1} / ${slides.length}`;
+    progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ')  { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft')                     { e.preventDefault(); goTo(current - 1); }
+    if (e.key.toLowerCase() === 'f')               { e.preventDefault(); toggleFullscreen(); }
+  });
+
+  /* Swipe support */
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) goTo(current + (dx < 0 ? 1 : -1));
+  });
+
+  async function toggleFullscreen() {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    else await document.exitFullscreen();
+  }
+
+  fsToggle.addEventListener('click', toggleFullscreen);
+  goTo(0);
+</script>
+</body>
+</html>
